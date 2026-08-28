@@ -82,6 +82,7 @@ button:disabled { background: #999; cursor: not-allowed; }
   border: 1px solid #ccc;
   border-radius: 10px;
   background: white;
+  color: #222;
   font-size: 1.05rem;
   cursor: pointer;
   text-align: left;
@@ -93,6 +94,6 @@ button:disabled { background: #999; cursor: not-allowed; }
   color: white;
   border-color: #222;
 }
-#btn-conferma:disabled { background: #ccc; cursor: not-allowed; }
+#btn-conferma:disabled { background: #ccc; color: #777; cursor: not-allowed; }
 
 #stato { text-align: center; margin-top: 100px; color: #555; }

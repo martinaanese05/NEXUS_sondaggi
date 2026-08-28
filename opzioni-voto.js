@@ -6,7 +6,7 @@
 // Dopo aver modificato: salva, commit e push su GitHub.
 
 const OPZIONI_VOTO = [
-  "Opzione 1",
-  "Opzione 2",
-  "Opzione 3",
+  "Pizza 🍕",
+  "Sushi 🍣",
+  "Tacos 🌮",
 ];
