@@ -6,7 +6,5 @@
 // Dopo aver modificato: salva, commit e push su GitHub.
 
 const OPZIONI_VOTO = [
-  "Pizza 🍕",
-  "Sushi 🍣",
-  "Tacos 🌮",
+  "Il voto non è ancora attivo",
 ];
