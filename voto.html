@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS — Vota</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="link-indietro" href="index.html">← Indietro</a>
+  <div id="app"></div>
+
+  <script src="config.js"></script>
+  <script src="opzioni-voto.js"></script>
+  <script>
+    const app = document.getElementById("app");
+
+    function mostraChiuso() {
+      app.innerHTML = `
+        <div id="stato">
+          <h1>⏸️</h1>
+          <p>Il voto non è attivo in questo momento.</p>
+        </div>`;
+    }
+
+    function mostraGrazie() {
+      app.innerHTML = `
+        <div id="stato">
+          <h1>✅ Grazie!</h1>
+          <p>Il tuo voto è stato registrato.</p>
+        </div>`;
+    }
+
+    function mostraOpzioni() {
+      app.innerHTML = `
+        <h1>Vota</h1>
+        <div class="opzioni-voto">
+          ${OPZIONI_VOTO.map((opzione, i) => `
+            <button class="opzione-voto" data-opzione="${i}">${opzione}</button>
+          `).join("")}
+        </div>`;
+
+      document.querySelectorAll(".opzione-voto").forEach(btn => {
+        btn.addEventListener("click", () => inviaVoto(OPZIONI_VOTO[btn.dataset.opzione], btn));
+      });
+    }
+
+    async function inviaVoto(opzione, btnCliccato) {
+      document.querySelectorAll(".opzione-voto").forEach(b => b.disabled = true);
+      btnCliccato.textContent = "Invio...";
+
+      const payload = { tipo: "voto", opzione };
+
+      try {
+        await fetch(CONFIG.SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload),
+        });
+        mostraGrazie();
+      } catch (err) {
+        document.querySelectorAll(".opzione-voto").forEach(b => b.disabled = false);
+        alert("Invio non riuscito, controlla la connessione e riprova.");
+        mostraOpzioni();
+      }
+    }
+
+    if (!CONFIG.RACCOLTA_APERTA) {
+      mostraChiuso();
+    } else {
+      mostraOpzioni();
+    }
+  </script>
+</body>
+</html>

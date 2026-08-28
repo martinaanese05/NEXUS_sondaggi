@@ -1,0 +1,92 @@
+body {
+  font-family: -apple-system, sans-serif;
+  max-width: 480px;
+  margin: 40px auto;
+  padding: 0 20px;
+  color: #222;
+}
+
+/* --- Pagina iniziale --- */
+.landing {
+  text-align: center;
+  margin-top: 80px;
+}
+.landing h1 {
+  font-size: 2.4rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.landing .benvenuto {
+  color: #555;
+  margin-bottom: 40px;
+}
+.bottone-grande {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 18px;
+  margin-top: 16px;
+  border: none;
+  border-radius: 10px;
+  background: #222;
+  color: white;
+  font-size: 1.1rem;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+}
+.bottone-grande:hover { background: #444; }
+
+.link-indietro {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #555;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+/* --- Form (commenti) --- */
+h1 { font-size: 1.4rem; }
+label { display: block; margin-top: 20px; font-weight: 600; }
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+textarea { min-height: 100px; resize: vertical; }
+button {
+  margin-top: 28px;
+  width: 100%;
+  padding: 14px;
+  font-size: 1.05rem;
+  border: none;
+  border-radius: 8px;
+  background: #222;
+  color: white;
+  cursor: pointer;
+}
+button:disabled { background: #999; cursor: not-allowed; }
+
+/* --- Pagina voto --- */
+.opzioni-voto { margin-top: 20px; }
+.opzione-voto {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px;
+  margin-top: 12px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  background: white;
+  font-size: 1.05rem;
+  cursor: pointer;
+  text-align: left;
+}
+.opzione-voto:hover { background: #f5f5f5; }
+.opzione-voto:disabled { opacity: 0.5; cursor: not-allowed; }
+
+#stato { text-align: center; margin-top: 100px; color: #555; }

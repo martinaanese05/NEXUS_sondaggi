@@ -12,3 +12,4 @@ const CONFIG = {
   // (lo ottieni al passo "Distribuisci" - vedi README).
   SCRIPT_URL: "https://script.google.com/macros/s/AKfycbxtMIQs2lcnP2m6b3kTP2J37AFlcadL8ekUibx768vAm_NVZtYASIhjnnIT-DqNJNFiwA/exec",
 };
+
