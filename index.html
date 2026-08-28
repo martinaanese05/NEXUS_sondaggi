@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lascia il tuo voto</title>
+  <style>
+    body {
+      font-family: -apple-system, sans-serif;
+      max-width: 480px;
+      margin: 40px auto;
+      padding: 0 20px;
+      color: #222;
+    }
+    h1 { font-size: 1.4rem; }
+    label { display: block; margin-top: 20px; font-weight: 600; }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+    textarea { min-height: 100px; resize: vertical; }
+    .voto-scala { display: flex; gap: 8px; margin-top: 6px; }
+    .voto-scala label {
+      margin: 0; font-weight: normal; text-align: center; flex: 1;
+      border: 1px solid #ccc; border-radius: 8px; padding: 10px 0; cursor: pointer;
+    }
+    .voto-scala input { display: none; }
+    button {
+      margin-top: 28px; width: 100%; padding: 14px; font-size: 1.05rem;
+      border: none; border-radius: 8px; background: #222; color: white; cursor: pointer;
+    }
+    button:disabled { background: #999; cursor: not-allowed; }
+    #stato { text-align: center; margin-top: 100px; color: #555; }
+  </style>
+</head>
+<body>
+
+  <div id="app"></div>
+
+  <script src="config.js"></script>
+  <script>
+    const app = document.getElementById("app");
+
+    function mostraChiuso() {
+      app.innerHTML = `
+        <div id="stato">
+          <h1>⏸️</h1>
+          <p>La raccolta commenti non è attiva in questo momento.</p>
+        </div>`;
+    }
+
+    function mostraGrazie() {
+      app.innerHTML = `
+        <div id="stato">
+          <h1>✅ Grazie!</h1>
+          <p>Il tuo voto è stato registrato.</p>
+        </div>`;
+    }
+
+    function mostraForm() {
+      app.innerHTML = `
+        <h1>Cosa ne pensi?</h1>
+        <form id="form-voto">
+          <label for="nome">Nome (opzionale)</label>
+          <input type="text" id="nome" name="nome" placeholder="Anonimo va bene">
+
+          <label>Voto</label>
+          <div class="voto-scala">
+            ${[1, 2, 3, 4, 5].map(i => `
+              <label>
+                <input type="radio" name="voto" value="${i}" ${i === 3 ? "checked" : ""}>
+                <span>${i}</span>
+              </label>`).join("")}
+          </div>
+
+          <label for="commento">Commento</label>
+          <textarea id="commento" name="commento" placeholder="Scrivi qui..."></textarea>
+
+          <button type="submit" id="btn-invia">Invia</button>
+        </form>`;
+
+      document.getElementById("form-voto").addEventListener("submit", inviaRisposta);
+    }
+
+    async function inviaRisposta(event) {
+      event.preventDefault();
+      const btn = document.getElementById("btn-invia");
+      btn.disabled = true;
+      btn.textContent = "Invio...";
+
+      const payload = {
+        nome: document.getElementById("nome").value.trim(),
+        voto: document.querySelector('input[name="voto"]:checked').value,
+        commento: document.getElementById("commento").value.trim(),
+      };
+
+      try {
+        // mode: "no-cors" evita il preflight CORS con Apps Script.
+        // Come contropartita non possiamo leggere la risposta:
+        // se il fetch non lancia un errore di rete, assumiamo sia andata a buon fine.
+        await fetch(CONFIG.SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload),
+        });
+        mostraGrazie();
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = "Invia";
+        alert("Invio non riuscito, controlla la connessione e riprova.");
+      }
+    }
+
+    // Punto di ingresso
+    if (!CONFIG.RACCOLTA_APERTA) {
+      mostraChiuso();
+    } else {
+      mostraForm();
+    }
+  </script>
+</body>
+</html>
