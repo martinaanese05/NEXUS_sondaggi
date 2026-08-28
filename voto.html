@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="link-indietro" href="index.html">← Indietro</a>
+  <a class="link-indietro" href="index.html">&larr; INDIETRO</a>
   <div id="app"></div>
 
   <script src="config.js"></script>
@@ -19,7 +19,7 @@
     function mostraChiuso() {
       app.innerHTML = `
         <div id="stato">
-          <h1>⏸️</h1>
+          <h1>[ CHIUSO ]</h1>
           <p>Il voto non è attivo in questo momento.</p>
         </div>`;
     }
@@ -27,7 +27,7 @@
     function mostraGrazie() {
       app.innerHTML = `
         <div id="stato">
-          <h1>✅ Grazie!</h1>
+          <h1>[ INVIATO ]</h1>
           <p>Il tuo voto è stato registrato.</p>
         </div>`;
     }
@@ -41,7 +41,7 @@
             <button type="button" class="opzione-voto" data-opzione="${i}">${opzione}</button>
           `).join("")}
         </div>
-        <button type="button" id="btn-conferma" disabled>Conferma voto</button>`;
+        <button type="button" id="btn-conferma" class="btn-primary" disabled>Conferma voto</button>`;
 
       document.querySelectorAll(".opzione-voto").forEach(btn => {
         btn.addEventListener("click", () => selezionaOpzione(btn));
