@@ -88,5 +88,11 @@ button:disabled { background: #999; cursor: not-allowed; }
 }
 .opzione-voto:hover { background: #f5f5f5; }
 .opzione-voto:disabled { opacity: 0.5; cursor: not-allowed; }
+.opzione-voto.selezionata {
+  background: #222;
+  color: white;
+  border-color: #222;
+}
+#btn-conferma:disabled { background: #ccc; cursor: not-allowed; }
 
 #stato { text-align: center; margin-top: 100px; color: #555; }

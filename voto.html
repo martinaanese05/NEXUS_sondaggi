@@ -14,6 +14,7 @@
   <script src="opzioni-voto.js"></script>
   <script>
     const app = document.getElementById("app");
+    let scelta = null;
 
     function mostraChiuso() {
       app.innerHTML = `
@@ -32,24 +33,38 @@
     }
 
     function mostraOpzioni() {
+      scelta = null;
       app.innerHTML = `
         <h1>Vota</h1>
         <div class="opzioni-voto">
           ${OPZIONI_VOTO.map((opzione, i) => `
-            <button class="opzione-voto" data-opzione="${i}">${opzione}</button>
+            <button type="button" class="opzione-voto" data-opzione="${i}">${opzione}</button>
           `).join("")}
-        </div>`;
+        </div>
+        <button type="button" id="btn-conferma" disabled>Conferma voto</button>`;
 
       document.querySelectorAll(".opzione-voto").forEach(btn => {
-        btn.addEventListener("click", () => inviaVoto(OPZIONI_VOTO[btn.dataset.opzione], btn));
+        btn.addEventListener("click", () => selezionaOpzione(btn));
       });
+      document.getElementById("btn-conferma").addEventListener("click", inviaVoto);
     }
 
-    async function inviaVoto(opzione, btnCliccato) {
-      document.querySelectorAll(".opzione-voto").forEach(b => b.disabled = true);
-      btnCliccato.textContent = "Invio...";
+    function selezionaOpzione(btnCliccato) {
+      scelta = OPZIONI_VOTO[btnCliccato.dataset.opzione];
+      document.querySelectorAll(".opzione-voto").forEach(b => b.classList.remove("selezionata"));
+      btnCliccato.classList.add("selezionata");
+      document.getElementById("btn-conferma").disabled = false;
+    }
 
-      const payload = { tipo: "voto", opzione };
+    async function inviaVoto() {
+      if (!scelta) return;
+
+      document.querySelectorAll(".opzione-voto").forEach(b => b.disabled = true);
+      const btnConferma = document.getElementById("btn-conferma");
+      btnConferma.disabled = true;
+      btnConferma.textContent = "Invio...";
+
+      const payload = { tipo: "voto", opzione: scelta };
 
       try {
         await fetch(CONFIG.SCRIPT_URL, {
@@ -60,7 +75,6 @@
         });
         mostraGrazie();
       } catch (err) {
-        document.querySelectorAll(".opzione-voto").forEach(b => b.disabled = false);
         alert("Invio non riuscito, controlla la connessione e riprova.");
         mostraOpzioni();
       }
